@@ -22,7 +22,7 @@ const CONTENT = {
     steps: [
       {
         title: 'Select the Update Branding Add-on',
-        desc: 'Add the Branding Pack to apply your brand identity to your selected template.',
+        desc: 'Add the Branding Pack at checkout to apply your brand identity to the selected template.',
       },
       {
         title: 'Get Your Template Copy',
@@ -30,17 +30,13 @@ const CONTENT = {
       },
       {
         title: 'Share Your Brand Details',
-        desc: "Once payment is complete, we'll deliver your selected template.",
+        desc: 'Share your brand assets with us to personalise your selected template.',
         bullets: ['Colour Updates', 'Fonts & Typography', 'Logo Update'],
       },
       {
         title: 'Get Your Personalised Template',
         badge: 'Within 48 hrs',
-        desc: (
-          <>
-            Get your branded template in <strong>2 business days</strong>, ready to use.
-          </>
-        ),
+        desc: 'Receive your branded template, ready to use, within 2 business days.',
       },
     ],
     note: 'Note: Weekend orders are processed the next business day. Saturday orders begin Monday, with delivery by Tuesday EOD.',

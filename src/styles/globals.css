@@ -2095,9 +2095,21 @@ a.nav_btn:hover .btn_roll_hover {
 /* Frontend tab spacing (Figma 829:580): 60px from the tabs to step 1, 14px
    between rows (above each divider), and the grey help box runs 15px past
    the text column on both sides. */
-/* 60px tabs -> step 1 = the header's 20px bottom padding + 40px. */
-.hiw_body.is-frontend {
+/* 60px tabs -> step 1 = the header's 20px bottom padding + 40px. Same on
+   the Update Branding tab (Figma 829:260). */
+.hiw_body.is-frontend,
+.hiw_body.is-branding {
   padding-top: 40px;
+}
+
+/* Update Branding (829:260): numbers centred on the step text, except the
+   bulleted step, where they centre on title + description. */
+.hiw_body.is-branding .hiw_row:not(.has-bullets) .hiw_step {
+  align-items: center;
+}
+
+.hiw_body.is-branding .hiw_row:not(.has-bullets) .hiw_step .hiw_num {
+  margin-top: 0;
 }
 
 .hiw_body.is-frontend .hiw_row + .hiw_row {
@@ -3407,6 +3419,11 @@ a.nav_btn:hover .btn_roll_hover {
 .section_launch {
   padding-top: 18px;
   padding-bottom: 4rem;
+}
+
+/* Launch CTA heading line height 1.25 on every page (Figma 829:988). */
+.launch_wrapper .heading-style-h2 {
+  line-height: 1.25;
 }
 
 /* ============================================================
