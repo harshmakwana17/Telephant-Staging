@@ -35,7 +35,14 @@ export function Footer({ settings }) {
               <div className="footer_fp">
                 {logo ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img loading="lazy" src={logo} alt="Telephant" className="footer_logo" />
+                  <img
+                    loading="lazy"
+                    src={logo}
+                    alt="Telephant"
+                    className="footer_logo"
+                    width="151"
+                    height="28"
+                  />
                 ) : null}
                 <div className="footer_fp_deatils">{settings.footerBlurb}</div>
                 <NewsletterForm />

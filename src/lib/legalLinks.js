@@ -1,6 +1,11 @@
-// Legal pages (privacy, license, terms) always open in a new tab/window, so
+// Legal pages (privacy, license, terms, service agreement) always open in a new tab/window, so
 // visitors don't lose their place on a product page or checkout.
-const LEGAL_PATHS = ['/privacy-policy', '/license-agreement', '/terms-and-conditions']
+const LEGAL_PATHS = [
+  '/privacy-policy',
+  '/license-agreement',
+  '/terms-and-conditions',
+  '/service-agreement',
+]
 
 export function isLegalHref(href = '') {
   const path = String(href).split(/[?#]/)[0].replace(/\/+$/, '')

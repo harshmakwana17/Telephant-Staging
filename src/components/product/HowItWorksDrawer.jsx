@@ -5,13 +5,12 @@ import { createPortal } from 'react-dom'
 
 import { lockScroll, unlockScroll } from '@/lib/scrollLock'
 
-// Existing destinations are reused for the contact/schedule/terms actions.
 // TODO(client): swap SCHEDULE_HREF for a real scheduling link if one exists.
-const CONTACT_HREF = 'mailto:sales@telephant.store'
-// "Contact Our Team" in the Frontend tab's "Need Help Getting Started?" step.
+// "Contact Our Team" (Frontend tab help step) and the footer's "Contact our
+// support team." both go to hello@.
 const HELP_CONTACT_HREF = 'mailto:hello@telephant.store'
 const SCHEDULE_HREF = 'mailto:sales@telephant.store'
-const TERMS_HREF = '/terms-and-conditions'
+const SERVICE_AGREEMENT_HREF = '/service-agreement'
 
 const TABS = [
   { key: 'branding', label: 'Update Branding' },
@@ -50,11 +49,7 @@ const CONTENT = {
     steps: [
       {
         title: 'Add Development Support',
-        desc: (
-          <>
-            Choose a template and add <strong>Development Support</strong> at checkout.
-          </>
-        ),
+        desc: 'Select your preferred template and add Development Support at checkout to bring its design to life with frontend implementation.',
       },
       {
         title: "What You'll Get",
@@ -64,18 +59,17 @@ const CONTENT = {
       {
         title: 'Estimated Timeline',
         badge: 'Within 7–10 business days',
-        desc: 'Get your completed frontend code in 7–10 business days.',
+        desc: "We'll deliver your responsive frontend code within 7–10 working days.",
       },
       {
-        title: 'Need Help Getting Started?',
+        title: 'Ready to Get Started?',
         help: true,
         desc: (
           <>
-            Need help choosing a template or understanding development?{' '}
+            Need further help choosing a template or understanding process?{' '}
             <a href={HELP_CONTACT_HREF} className="hiw_inline-link">
-              Contact Our Team
-            </a>{' '}
-            or
+              Contact Our Team here
+            </a>
           </>
         ),
       },
@@ -188,7 +182,10 @@ export function HowItWorksDrawer({ open = false, onClose = () => {}, initialTab 
 
         <div className={`hiw_body is-${active}`}>
           {tab.steps.map((step, index) => (
-            <div key={step.title} className={`hiw_row${step.help ? ' is-help' : ''}`}>
+            <div
+              key={step.title}
+              className={`hiw_row${step.help ? ' is-help' : ''}${step.bullets ? ' has-bullets' : ''}`}
+            >
               <div className={`hiw_step${step.help ? ' is-help' : ''}`}>
                 <div className={`hiw_num${step.help ? ' is-dark' : ''}`}>{index + 1}</div>
                 <div className="hiw_step_body">
@@ -227,12 +224,17 @@ export function HowItWorksDrawer({ open = false, onClose = () => {}, initialTab 
         <div className="hiw_footer">
           <p className="hiw_footer_text">
             Add-ons are optional and can be selected at checkout. Questions?{' '}
-            <a href={CONTACT_HREF} className="hiw_footer_contact">
+            <a href={HELP_CONTACT_HREF} className="hiw_footer_contact">
               Contact our support team.
             </a>
           </p>
-          <a href={TERMS_HREF} className="hiw_footer_link" target="_blank" rel="noopener noreferrer">
-            Terms &amp; Condition
+          <a
+            href={SERVICE_AGREEMENT_HREF}
+            className="hiw_footer_link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Service Agreement
           </a>
         </div>
       </aside>

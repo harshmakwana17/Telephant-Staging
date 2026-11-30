@@ -16,6 +16,26 @@ export function registerLenis(instance) {
   lenis = instance
 }
 
+/**
+ * Smooth-scroll the page to an element, through Lenis when it's running (a
+ * native scrollIntoView would fight it). Both honour the target's CSS
+ * scroll-margin-top; `offset` (px, negative = higher) is added on top.
+ */
+export function scrollToElement(el, offset = 0) {
+  if (!el) return
+  if (lenis) {
+    lenis.scrollTo(el, { offset })
+    return
+  }
+  if (!offset) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    return
+  }
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  const top = el.getBoundingClientRect().top + window.scrollY - margin + offset
+  window.scrollTo({ top, behavior: 'smooth' })
+}
+
 export function lockScroll() {
   locks += 1
   if (locks > 1) return
