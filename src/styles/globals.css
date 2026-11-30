@@ -2925,14 +2925,12 @@ a.nav_btn:hover .btn_roll_hover {
   background: #141414;
 }
 
-/* The exported fill is the design's image turned 180deg. */
 .sa_hero_bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: rotate(180deg);
   pointer-events: none;
 }
 
