@@ -1962,8 +1962,16 @@ a.nav_btn:hover .btn_roll_hover {
   flex: none;
 }
 
+/* Figma 829:248: title then the stat line, 7px apart; 40px down to the tabs. */
+.hiw_titles {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
 .hiw_intro {
-  margin: 2rem 0 0;
+  margin: 0;
   color: #000;
   font-family: var(--font-family--heading);
   font-size: 12px;
@@ -1978,7 +1986,11 @@ a.nav_btn:hover .btn_roll_hover {
   line-height: 1.2;
   letter-spacing: -0.96px;
   color: #141414;
-  margin: 9px 0 1.5rem;
+  margin: 0;
+}
+
+.hiw_top + .hiw_tabs {
+  margin-top: 40px;
 }
 
 /* Figma: white bg, 1px rgba(204,204,204,.75) border, 4px padding, no gap
@@ -2328,6 +2340,29 @@ a.nav_btn:hover .btn_roll_hover {
 
 .hiw_body.is-frontend .hiw_note {
   margin-top: 64px;
+}
+
+/* Both notes are set to 0% opacity in Figma (829:248 / 829:569), so they're
+   hidden; the copy stays in HowItWorksDrawer.jsx if they come back. */
+.hiw_note {
+  display: none;
+}
+
+.hiw_body {
+  padding-bottom: 2rem;
+}
+
+/* Mobile: tighter header -> tabs -> steps spacing. */
+@media (max-width: 767px) {
+  .hiw_top + .hiw_tabs {
+    margin-top: 24px;
+  }
+
+  .hiw_body.is-frontend,
+  .hiw_body.is-branding {
+    padding-top: 12px;
+    padding-bottom: 1.5rem;
+  }
 }
 
 /* Figma 716:1466: 1px rgba(0,0,0,.13) top border, 14px 32px padding. */

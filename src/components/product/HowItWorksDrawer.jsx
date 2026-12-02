@@ -137,13 +137,20 @@ export function HowItWorksDrawer({ open = false, onClose = () => {}, initialTab 
         className={`hiw_drawer${open ? ' is-open' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Add-ons — Our Process"
+        aria-label="Our Process"
         data-lenis-prevent
         onClick={(event) => event.stopPropagation()}
       >
         <div className="hiw_header">
+          {/* Figma 829:248: title, then the stat line 7px below; close
+              button top-right. No "Add-ons" tag. */}
           <div className="hiw_top">
-            <span className="hiw_tag">Add-ons</span>
+            <div className="hiw_titles">
+              <h2 className="hiw_heading">Our Process</h2>
+              <p className="hiw_intro">
+                72% Client buy Branding pack | 50% Client buy Frontend Developement
+              </p>
+            </div>
             <button
               type="button"
               className="hiw_close"
@@ -153,11 +160,6 @@ export function HowItWorksDrawer({ open = false, onClose = () => {}, initialTab 
               <CloseIcon />
             </button>
           </div>
-
-          <p className="hiw_intro">
-            72% Client buy Branding pack | 50% Client buy Frontend Developement
-          </p>
-          <h2 className="hiw_heading">Our Process</h2>
 
           <div className="hiw_tabs" role="tablist">
             {TABS.map((item) => (
